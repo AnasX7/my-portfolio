@@ -5,6 +5,7 @@ import { AnimatedButtonContent, buttonVariants } from '@/components/ui/button'
 import { Icons } from '@/components/icons'
 import { getGitHubActivity, githubUrl } from '@/lib/github-activity'
 import styles from './github-activity.module.css'
+import { ActivityScrollArea } from './activity-scroll-area'
 
 async function ActivityCalendar() {
   const [activity, locale, t] = await Promise.all([
@@ -24,14 +25,7 @@ async function ActivityCalendar() {
   return (
     <>
       {/* Keep absolutely positioned screen-reader labels inside the calendar's scroll area. */}
-      <div
-        role='region'
-        aria-label={t('calendar')}
-        tabIndex={0}
-        dir='rtl'
-        className='focus-visible:outline-ring relative overflow-x-auto rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4'
-        data-lenis-prevent
-      >
+      <ActivityScrollArea label={t('calendar')}>
         <table dir='ltr' className={styles.calendar}>
           <caption className='sr-only'>{t('description')}</caption>
           <thead>
@@ -80,7 +74,7 @@ async function ActivityCalendar() {
             ))}
           </tbody>
         </table>
-      </div>
+      </ActivityScrollArea>
       <div className='text-muted-foreground mt-4 flex flex-wrap items-center justify-between gap-3 text-xs'>
         <p>{activity.total === 0 ? t('empty') : t('period')}</p>
         <div className='flex items-center gap-2' aria-hidden='true'>
