@@ -34,7 +34,7 @@ Next.js App Router · React · TypeScript · Tailwind CSS · next-intl · Motion
 
 ## Run locally
 
-Use Node.js **24.22.3** and pnpm **12.26.0**, pinned in `.nvmrc` and `package.json`.
+Use Node.js **26.14.0 LTS** and pnpm **12.26.0**, pinned in `.nvmrc` and `package.json`. Vercel uses the `26.x` engine range and manages minor and patch updates.
 
 ```bash
 git clone https://github.com/AnasX7/my-portfolio.git
