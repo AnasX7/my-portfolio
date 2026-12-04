@@ -51,6 +51,7 @@ test('journey mounts only on desktop with motion allowed and cleans up media cha
       },
       'react/jsx-runtime': { jsx: (type, props) => ({ type, props }) },
       'react-dom': { createPortal: (node) => node },
+      'motion/react-m': { div: 'div' },
       'motion/react': {
         useScroll: (options) => {
           assert.equal(options.target, target)
@@ -112,9 +113,9 @@ test('letters hold high, sweep down before exiting, and retrace mirrored paths',
     react: { useState: () => [true, () => {}], useEffect: () => {} },
     'react/jsx-runtime': { jsx: (type, props) => ({ type, props }) },
     'react-dom': { createPortal: (node) => node },
+    'motion/react-m': { div: 'div' },
     'motion/react': {
       easeInOut,
-      m: { div: 'div' },
       useScroll: () => ({ scrollYProgress: { get: () => progress } }),
       useTransform: (input, range, output, options) => ({
         get: () =>

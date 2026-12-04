@@ -1,7 +1,8 @@
-import { getLocale, getTranslations } from 'next-intl/server'
+import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
 import { routing } from '@/i18n/routing'
 import { SITE_URL } from '@/lib/constants'
+import { selectClientMessages } from '@/lib/client-messages'
 import type { Metadata } from 'next'
 import { pageMetadata } from '@/lib/seo'
 import { Inter } from 'next/font/google'
@@ -103,6 +104,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale()
   const isArabic = locale === 'ar'
+  const clientMessages = selectClientMessages(await getMessages())
   const dir = isArabic ? 'rtl' : 'ltr'
 
   return (
@@ -117,7 +119,7 @@ export default async function RootLayout({
         } min-h-dvh antialiased`}
       >
         <SmoothScrollProvider>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={clientMessages}>
             <MotionProvider>
               <ThemeProvider
                 attribute='class'

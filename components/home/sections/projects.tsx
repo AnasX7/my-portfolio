@@ -2,7 +2,8 @@
 
 import { TextReveal } from '@/components/ui/text-reveal'
 import { useRef } from 'react'
-import { m, useInView } from 'motion/react'
+import { useInView } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useHydratedReducedMotion } from '@/hooks/use-hydrated-reduced-motion'
 import { useSignatureWelcome } from '@/components/signature-entrance'
 import { ProjectImageTransition } from '@/components/ui/page-transition'

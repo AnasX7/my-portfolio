@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { m, AnimatePresence, Variants } from 'motion/react'
+import { AnimatePresence, Variants } from 'motion/react'
+import * as m from 'motion/react-m'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Menu01Icon, Cancel01Icon, ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'

@@ -2,7 +2,7 @@
 
 import { TextReveal } from '@/components/ui/text-reveal'
 
-import { m } from 'motion/react'
+import * as m from 'motion/react-m'
 import WorkExperience from '@/components/home/work-experience'
 import { SkillItem } from '@/components/home/skill-item'
 import Education from '@/components/home/education'
