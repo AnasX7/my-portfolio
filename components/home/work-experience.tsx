@@ -3,7 +3,8 @@
 import { TextReveal } from '@/components/ui/text-reveal'
 
 import { useState } from 'react'
-import { m, AnimatePresence } from 'motion/react'
+import { AnimatePresence } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useLocale, useTranslations } from 'next-intl'
 import { DATA } from '@/data/resume'
 import { SkillItem } from '@/components/home/skill-item'

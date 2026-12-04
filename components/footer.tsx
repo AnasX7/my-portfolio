@@ -1,7 +1,8 @@
 'use client'
 
 import { useRef } from 'react'
-import { m, useScroll, useTransform } from 'motion/react'
+import { useScroll, useTransform } from 'motion/react'
+import * as m from 'motion/react-m'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
   ArrowUpRight01Icon,

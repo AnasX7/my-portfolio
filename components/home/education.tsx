@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { m } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useLocale, useTranslations } from 'next-intl'
 import { DATA } from '@/data/resume'
 import { cn } from '@/lib/utils'

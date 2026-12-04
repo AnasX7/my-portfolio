@@ -4,12 +4,12 @@ import { useEffect, useState, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import {
   easeInOut,
-  m,
   useScroll,
   useTransform,
   type MotionStyle,
   type MotionValue,
 } from 'motion/react'
+import * as m from 'motion/react-m'
 import styles from './signature-journey.module.css'
 
 const letters = ['a1', 'n', 'a2', 's'] as const

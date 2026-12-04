@@ -1,7 +1,8 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { useMotionValue, animate, m, useInView, type AnimationPlaybackControls } from 'motion/react'
+import { useMotionValue, animate, useInView, type AnimationPlaybackControls } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useState, useEffect, useRef } from 'react'
 import useMeasure from 'react-use-measure'
 import { useLocale } from 'next-intl'

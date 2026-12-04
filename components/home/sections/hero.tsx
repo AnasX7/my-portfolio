@@ -2,7 +2,7 @@
 
 import { TextReveal } from '@/components/ui/text-reveal'
 import { useTranslations } from 'next-intl'
-import { m } from 'motion/react'
+import * as m from 'motion/react-m'
 import { Portrait } from '@/components/home/portrait'
 import { Download01Icon } from '@hugeicons/core-free-icons'
 import { MagneticLinkPreview } from '@/components/ui/magnetic-link-preview'

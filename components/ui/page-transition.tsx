@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimateView } from 'motion/react-animate-view'
-import { m } from 'motion/react'
+import * as m from 'motion/react-m'
 import { usePathname } from 'next/navigation'
 import { useRef, type ReactNode } from 'react'
 import { useHydratedReducedMotion } from '@/hooks/use-hydrated-reduced-motion'

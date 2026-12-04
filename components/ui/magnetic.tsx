@@ -1,7 +1,8 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
-import { m, useInView, useMotionValue, useSpring, type SpringOptions } from 'motion/react'
+import { useInView, useMotionValue, useSpring, type SpringOptions } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useHydratedReducedMotion } from '@/hooks/use-hydrated-reduced-motion'
 import { usePageVisible } from '@/hooks/use-page-visible'
 
