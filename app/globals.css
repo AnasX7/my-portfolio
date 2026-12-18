@@ -185,14 +185,6 @@ body {
   mask-image: linear-gradient(transparent, black);
 }
 
-/* Theme-aware grid background */
-.grid-background {
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 80px;
-}
-
 html.lenis,
 html.lenis body {
   height: auto;
@@ -397,216 +389,63 @@ html.lenis body {
 
 .site-header {
   inset-inline: 0;
-  border-bottom: 1px dashed var(--site-layout-line);
+  border-bottom: 0;
   background: color-mix(in srgb, var(--background) 84%, transparent);
   backdrop-filter: blur(14px);
   box-shadow: none;
 }
 
 .site-header.site-header-scrolled {
-  background: var(--background);
+  background: color-mix(in srgb, var(--background) 94%, transparent);
 }
 
 .site-header-inner {
   position: relative;
-  border-inline: 1px dashed var(--site-layout-line);
-  padding-inline: 24px;
+  max-width: 1200px;
+  padding-inline: var(--site-gutter);
+}
+
+:root {
+  --site-gutter: 1.5rem;
 }
 
 .main-frame {
-  width: min(100%, 1080px);
+  width: min(100%, 1200px);
   margin-inline: auto;
-  border-inline: 1px dashed var(--site-layout-line);
 }
 
-.main-frame > :not(:first-child) {
-  position: relative;
-  border-top: 1px dashed var(--site-layout-line);
-}
-
-.main-frame > :not(:first-child)::before,
-.main-frame > :not(:first-child)::after,
-.site-footer-inner::before,
-.site-footer-inner::after,
-.site-header-inner::before,
-.site-header-inner::after,
-.line-joint {
-  position: absolute;
-  z-index: 1;
-  width: 16px;
-  height: 16px;
-  background:
-    radial-gradient(
-      circle 8px at 0 0,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 100% 0,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 100% 100%,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 0 100%,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    var(--background);
-  pointer-events: none;
-}
-
-.main-frame > :not(:first-child)::before,
-.main-frame > :not(:first-child)::after,
-.site-footer-inner::before,
-.site-footer-inner::after,
-.site-header-inner::before,
-.site-header-inner::after {
-  content: '';
-}
-
-.main-frame > :not(:first-child)::before,
-.main-frame > :not(:first-child)::after,
-.site-footer-inner::before,
-.site-footer-inner::after {
-  top: -8px;
-  width: max(8px, calc(50cqw - 50% + 8px));
-  height: 16px;
-  background-image:
-    radial-gradient(
-      circle 8px at 0 0,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 100% 0,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 100% 100%,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    radial-gradient(
-      circle 8px at 0 100%,
-      transparent 7px,
-      var(--site-layout-line) 7px 8px,
-      transparent 8px
-    ),
-    linear-gradient(var(--background), var(--background)),
-    repeating-linear-gradient(to right, var(--site-layout-line) 0 3px, transparent 3px 6px);
-  background-size:
-    16px 16px,
-    16px 16px,
-    16px 16px,
-    16px 16px,
-    16px 16px,
-    100% 1px;
-  background-repeat: no-repeat;
-}
-
-.main-frame > :not(:first-child)::before {
-  left: calc(50% - 50cqw);
-  background-position:
-    right center,
-    right center,
-    right center,
-    right center,
-    right center,
-    center;
-}
-
-.site-footer-inner::before {
-  left: calc(50% - 50cqw);
-  background-position:
-    right center,
-    right center,
-    right center,
-    right center,
-    right center,
-    center;
-}
-
-.main-frame > :not(:first-child)::after {
-  right: calc(50% - 50cqw);
-  background-position:
-    left center,
-    left center,
-    left center,
-    left center,
-    left center,
-    center;
-}
-
-.site-footer-inner::after {
-  right: calc(50% - 50cqw);
-  background-position:
-    left center,
-    left center,
-    left center,
-    left center,
-    left center,
-    center;
-}
-
-.site-header-inner::before,
-.site-header-inner::after {
-  bottom: -8px;
-}
-
-.site-header-inner::before {
-  left: -8px;
-}
-
-.site-header-inner::after {
-  right: -8px;
-}
-
-/* Each content section owns its spacing; adjacent sections share a border. */
 .content-section {
   margin-block: 0;
-  padding-block: 1.5rem;
+  padding-block: 3rem;
 }
 
 .section-inner {
   width: 100%;
-  max-width: 72rem;
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: var(--site-gutter);
 }
 
 .page-title,
 .section-title {
   color: var(--foreground);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .page-title {
-  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
-  line-height: 1.1;
+  font-size: clamp(2.5rem, 5.6vw, 4.5rem);
+  line-height: 1.08;
 }
 
 .section-title {
-  font-size: clamp(1.625rem, 3.2vw, 2.75rem);
-  line-height: 1.2;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  line-height: 1.15;
 }
 
 html[lang='ar'] :is(.page-title, .section-title) {
   line-height: 1.4;
+  letter-spacing: normal;
 }
 
 .anim-btn-primary {
@@ -687,53 +526,6 @@ html[lang='ar'] :is(.page-title, .section-title) {
   color: #b5b5b5;
 }
 
-.hero-pattern {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 40%,
-    black 60%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 60%, transparent 100%);
-}
-
-.project-page > .project-content > section + section {
-  border-top: 1px dashed var(--site-layout-line);
-}
-
-@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
-  .project-tile-link {
-    align-items: center;
-    justify-content: center;
-    transition: background-color 150ms ease-out;
-  }
-
-  .project-tile-action {
-    opacity: 0;
-    transition: opacity 150ms ease-out;
-  }
-
-  .project-tile-caption {
-    transition: opacity 150ms ease-out;
-  }
-
-  .project-tile:has(a):hover .project-tile-caption,
-  .project-tile:focus-within .project-tile-caption {
-    opacity: 0;
-  }
-
-  .project-tile-link:hover,
-  .project-tile-link:focus-visible {
-    background-color: rgb(0 0 0 / 45%);
-  }
-
-  .project-tile-link:hover .project-tile-action,
-  .project-tile-link:focus-visible .project-tile-action {
-    opacity: 1;
-  }
-}
-
 .site-footer {
   width: 100%;
   overflow-x: clip;
@@ -744,32 +536,19 @@ html[lang='ar'] :is(.page-title, .section-title) {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1080px;
-  min-height: clamp(26rem, 37vw, 34rem);
-  border-top: 1px dashed var(--site-layout-line);
-  border-inline: 1px dashed var(--site-layout-line);
-  padding-inline: 24px;
-  padding-bottom: 16px;
+  max-width: 1200px;
+  min-height: clamp(30rem, 40vw, 38rem);
+  padding: 3rem var(--site-gutter) 1.5rem;
 }
 
-.footer-pattern {
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 100%);
+.footer-navigation-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
 }
 
-.footer-light {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.dark .footer-light {
-  background-image: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--primary) 18%, transparent),
-    transparent 65%
-  );
+.footer-navigation-grid > :first-child,
+.footer-navigation-grid > :last-child {
+  grid-column: 1 / -1;
 }
 
 .footer-wordmark {
@@ -863,35 +642,9 @@ html[lang='ar'] :is(.page-title, .section-title) {
   }
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 639px) {
   .site-footer-inner {
     min-height: auto;
-    padding: 32px 24px 24px;
-  }
-
-  .site-footer-inner > .grid {
-    gap: 32px 16px;
-  }
-
-  .site-footer-inner > .grid > * {
-    grid-column: 1 / -1;
-    min-width: 0;
-    align-items: flex-start;
-    text-align: start;
-  }
-
-  .site-footer-inner > .grid > :nth-child(2) {
-    grid-column: span 6;
-  }
-
-  .site-footer-inner > .grid > :nth-child(3) {
-    grid-column: span 6;
-  }
-
-  .site-footer-inner > .grid > :not(:first-child) > div {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
   }
 
   .site-footer-inner .footer-wordmark {
@@ -901,47 +654,46 @@ html[lang='ar'] :is(.page-title, .section-title) {
 }
 
 @media (max-width: 379px) {
-  .site-footer-inner > .grid > :nth-child(2),
-  .site-footer-inner > .grid > :nth-child(3) {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 1024px) {
-  .site-header-inner,
-  .site-footer-inner {
-    padding-inline: 40px;
+  :root {
+    --site-gutter: 1.25rem;
   }
 
-  .site-footer-inner > .grid {
-    grid-template-columns: 1.1fr 0.8fr 1.25fr 1.1fr;
-  }
-
-  .site-footer-inner > .grid > * {
-    grid-column: auto;
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .site-header-inner,
-  .site-footer-inner {
-    padding-inline: 32px;
+  .footer-navigation-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (min-width: 640px) {
-  .content-section {
-    padding-block: 2rem;
+  :root {
+    --site-gutter: 2rem;
   }
 
-  .section-inner {
-    padding-inline: 2rem;
+  .content-section {
+    padding-block: 4rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .section-inner {
-    padding-inline: 2.5rem;
+  :root {
+    --site-gutter: 3rem;
+  }
+
+  .content-section {
+    padding-block: 5rem;
+  }
+
+  .site-footer-inner {
+    padding-top: 5rem;
+  }
+
+  .footer-navigation-grid {
+    grid-template-columns: 1.25fr 0.75fr 1.1fr 1.2fr;
+    gap: 2rem;
+  }
+
+  .footer-navigation-grid > :first-child,
+  .footer-navigation-grid > :last-child {
+    grid-column: auto;
   }
 }
 

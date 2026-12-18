@@ -90,14 +90,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const imageIndex = project.id === 'youth-orgs-map' ? 2 : project.id === 'gtk-cash' ? 7 : 1
   const image = (index: number, priority = false) => (
     <ProjectImageTransition name={`project-${project.id}-image-${index}`}>
-      <div className='bg-muted relative mx-auto mt-10 aspect-[2/1] max-w-4xl overflow-hidden rounded-3xl'>
+      <div className='bg-muted relative mt-10 aspect-[2/1] overflow-hidden rounded-2xl sm:mt-14'>
         <Image
           src={project.images[index]}
           alt={t(project.imageAltKeys[index])}
           fill
           quality={90}
           priority={priority}
-          sizes='(min-width: 944px) 896px, calc(100vw - 48px)'
+          sizes='(min-width: 1200px) 1104px, calc(100vw - 48px)'
           className={project.id === 'salaty' ? 'object-contain' : 'object-cover object-top'}
         />
       </div>
@@ -183,18 +183,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         }}
       />
       <main className='main-frame pt-20'>
-        <section className='px-4 py-12 text-center sm:px-6 sm:py-16'>
-          <TextReveal as='h1' className='page-title mx-auto max-w-4xl'>
+        <section className='content-section section-inner'>
+          <TextReveal as='h1' className='page-title max-w-4xl'>
             {t(project.titleKey)}
           </TextReveal>
           <TextReveal
             as='p'
-            className='text-muted-foreground mx-auto mt-6 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg md:text-xl'
+            className='text-muted-foreground mt-6 max-w-2xl text-base leading-relaxed text-pretty sm:text-lg md:text-xl'
           >
             {t(`projects.caseStudies.${slug}.subtitle`)}
           </TextReveal>
           {href && (
-            <div className='mt-8 flex justify-center'>
+            <div className='mt-8 flex justify-start'>
               <MagneticLinkPreview url={href} previewImage={projectPreviews[project.id]} size='lg'>
                 {t(project.isLive ? 'projects.live' : 'projects.github')}
               </MagneticLinkPreview>
@@ -202,8 +202,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           )}
           {image(0, true)}
         </section>
-        <section className='px-4 py-12 sm:px-6 sm:py-16'>
-          <div className='mx-auto grid max-w-4xl gap-10'>
+        <section className='content-section section-inner'>
+          <div className='grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16'>
             <div>
               <TextReveal as='h2' className='section-title'>
                 {t('projects.detail.duration')}
@@ -218,60 +218,58 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </TextReveal>
               <TextReveal
                 as='p'
-                className='text-muted-foreground mt-4 text-base leading-8 whitespace-pre-line'
+                className='text-muted-foreground mt-5 text-base leading-8 whitespace-pre-line sm:text-lg'
               >
                 {t(`projects.caseStudies.${slug}.problem`)}
               </TextReveal>
             </div>
           </div>
           {image(imageIndex)}
-          <div className='mx-auto mt-12 max-w-4xl'>
+          <div className='mt-12 max-w-3xl sm:mt-16 md:ms-auto'>
             <TextReveal as='h2' className='section-title'>
               {t('projects.detail.solution')}
             </TextReveal>
             <TextReveal
               as='p'
-              className='text-muted-foreground mt-4 text-base leading-8 whitespace-pre-line'
+              className='text-muted-foreground mt-5 text-base leading-8 whitespace-pre-line sm:text-lg'
             >
               {t(`projects.caseStudies.${slug}.solution`)}
             </TextReveal>
           </div>
         </section>
-        <section className='px-4 py-12 sm:px-6 sm:py-16'>
-          <div className='mx-auto max-w-4xl'>
-            <TextReveal as='h2' className='section-title mb-6'>
-              {t('projects.detail.tools')}
-            </TextReveal>
-            <div className='grid gap-y-6 sm:gap-y-8'>
-              {toolGroups.map((group) => (
-                <div
-                  key={group.id}
-                  className='grid grid-cols-1 gap-y-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-0 lg:grid-cols-[13rem_minmax(0,1fr)]'
+        <section className='content-section section-inner'>
+          <TextReveal as='h2' className='section-title mb-10 sm:mb-12'>
+            {t('projects.detail.tools')}
+          </TextReveal>
+          <div className='grid gap-y-8 sm:gap-y-10'>
+            {toolGroups.map((group) => (
+              <div
+                key={group.id}
+                className='grid grid-cols-1 gap-y-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-0 lg:grid-cols-[13rem_minmax(0,1fr)]'
+              >
+                <TextReveal
+                  as='h3'
+                  className='text-muted-foreground text-base font-normal sm:text-lg'
                 >
-                  <TextReveal
-                    as='h3'
-                    className='text-muted-foreground text-base font-normal sm:text-lg'
-                  >
-                    {t(group.titleKey)}
-                  </TextReveal>
-                  <ul className='flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3'>
-                    {group.skills.map((skill) => (
-                      <li
-                        key={skill.name}
-                        className='text-foreground/75 flex shrink-0 items-center gap-2 text-sm leading-tight whitespace-nowrap sm:text-base'
-                      >
-                        <SkillLogo
-                          name={skill.name}
-                          url={skill.logo}
-                          fallbackChar={skill.name.charAt(0)}
-                        />
-                        <span>{skill.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+                  {t(group.titleKey)}
+                </TextReveal>
+                <ul className='flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3'>
+                  {group.skills.map((skill) => (
+                    <li
+                      key={skill.name}
+                      className='text-foreground/75 flex shrink-0 items-center gap-2 text-sm leading-tight whitespace-nowrap sm:text-base'
+                    >
+                      <SkillLogo
+                        name={skill.name}
+                        url={skill.logo}
+                        fallbackChar={skill.name.charAt(0)}
+                      />
+                      <span>{skill.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </section>
         <Projects

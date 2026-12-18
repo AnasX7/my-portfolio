@@ -18,7 +18,6 @@ export default function About() {
 
   return (
     <>
-      {/* Work Experience Section */}
       <section id='experience' className='content-section scroll-mt-24'>
         <div className='section-inner'>
           <m.div
@@ -26,7 +25,7 @@ export default function About() {
             whileInView='show'
             viewport={aboutViewport}
             variants={motion.section}
-            className='flex flex-col gap-6'
+            className='grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12'
           >
             <TextReveal as='h2' className='section-title'>
               {t('about.card3.title')}
@@ -36,7 +35,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Education Section */}
       <section id='education' className='content-section scroll-mt-24'>
         <div className='section-inner'>
           <m.div
@@ -44,7 +42,7 @@ export default function About() {
             whileInView='show'
             viewport={aboutViewport}
             variants={motion.section}
-            className='flex flex-col gap-6'
+            className='grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12'
           >
             <TextReveal as='h2' className='section-title'>
               {t('about.card5.title')}
@@ -54,7 +52,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Skills Section */}
       <section id='skills' className='content-section scroll-mt-24'>
         <div className='section-inner'>
           <m.div
@@ -64,16 +61,19 @@ export default function About() {
             variants={motion.section}
             className='flex flex-col gap-7'
           >
-            <m.div variants={motion.section} className='flex flex-col gap-6'>
+            <m.div
+              variants={motion.section}
+              className='grid gap-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12'
+            >
               <TextReveal as='h2' className='section-title'>
                 {t(DATA.about.card4.titleKey)}
               </TextReveal>
-              <m.div variants={motion.list} className='grid gap-y-6 sm:gap-y-8'>
+              <m.div variants={motion.list} className='grid min-w-0 gap-y-8 sm:gap-y-10'>
                 {DATA.about.card4.skillGroups.map((group) => (
                   <m.div
                     key={group.id}
                     variants={motion.section}
-                    className='grid grid-cols-1 gap-y-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-0 lg:grid-cols-[13rem_minmax(0,1fr)]'
+                    className='grid grid-cols-1 gap-y-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-x-8 sm:gap-y-0'
                   >
                     <TextReveal
                       as='h3'

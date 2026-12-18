@@ -44,70 +44,33 @@ export default function HeroV2() {
   return (
     <m.section
       id='home'
-      className='relative isolate flex w-full flex-col items-center justify-start overflow-hidden px-6 pt-24 pb-6 sm:px-8 sm:pt-28 lg:px-10 lg:pt-32'
+      className='relative isolate flex w-full flex-col items-center overflow-hidden pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pt-44 lg:pb-20'
     >
-      {/* Background */}
-      <div className='bg-background absolute inset-0 -z-20 transition-colors duration-700' />
-
-      {/* Grid Background with Rounded Corners - Light Mode */}
-      <div
-        className='hero-pattern absolute inset-0 -z-15 dark:hidden'
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect x='0' y='0' width='80' height='80' fill='none' stroke='rgba(0,0,0,0.08)' stroke-width='1' rx='8' ry='8'/%3E%3C/svg%3E")`,
-          backgroundSize: '80px 80px',
-        }}
-      />
-      {/* Grid Background with Rounded Corners - Dark Mode */}
-      <div
-        className='hero-pattern absolute inset-0 -z-15 hidden dark:block'
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Crect x='0' y='0' width='80' height='80' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1' rx='8' ry='8'/%3E%3C/svg%3E")`,
-          backgroundSize: '80px 80px',
-        }}
-      />
-
-      {/* Responsive glow, clipped to the hero frame */}
-      <div
-        className='pointer-events-none absolute inset-0 -z-10 opacity-60 lg:translate-x-1/4 lg:rtl:-translate-x-1/4'
-        style={{
-          backgroundImage:
-            'radial-gradient(circle 24rem at center, color-mix(in srgb, var(--primary) 16%, transparent), transparent)',
-        }}
-      />
-
       <m.div
         variants={staggerContainer}
         initial='hidden'
         animate={welcoming ? 'hidden' : 'visible'}
-        className='relative z-10 mx-auto grid w-full items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12'
+        className='section-inner grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16'
       >
-        <div className='min-w-0 space-y-6 text-center lg:text-start'>
-          {/* Main Title */}
-          <div className='mx-auto max-w-3xl lg:mx-0'>
+        <div className='min-w-0 space-y-7 text-start'>
+          <div className='max-w-3xl'>
             <TextReveal as='h1' className='page-title'>
               <span className='text-foreground'>{t(DATA.hero.titleKey)}</span>{' '}
-              <span className='from-foreground to-foreground/65 bg-linear-to-b bg-clip-text text-transparent dark:from-white dark:to-white/65'>
-                {t(DATA.hero.highlightKey)}
-              </span>
+              <span className='text-muted-foreground'>{t(DATA.hero.highlightKey)}</span>
             </TextReveal>
           </div>
 
-          {/* Subtitle */}
-          <div className='mx-auto max-w-xl lg:mx-0'>
+          <div className='max-w-xl'>
             <TextReveal
               as='p'
               delay={0.08}
-              className='text-muted-foreground/80 max-w-xl text-base leading-relaxed font-normal text-pretty sm:text-lg md:text-xl'
+              className='text-muted-foreground text-base leading-relaxed font-normal text-pretty sm:text-lg'
             >
               {t(DATA.hero.subtitle)}
             </TextReveal>
           </div>
 
-          {/* Primary actions */}
-          <m.div
-            variants={staggerItem}
-            className='flex flex-wrap items-center justify-center gap-3 lg:justify-start'
-          >
+          <m.div variants={staggerItem} className='flex flex-wrap items-center gap-3 pt-1'>
             <m.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <MagneticLinkPreview
                 url={DATA.profile.resumeURL}
@@ -125,14 +88,14 @@ export default function HeroV2() {
         </div>
         <m.div
           variants={staggerItem}
-          className='order-first mx-auto w-full max-w-64 lg:order-last lg:max-w-sm'
+          className='mx-auto w-full max-w-72 sm:max-w-sm lg:max-w-[420px]'
         >
           <div data-portrait-source className='relative aspect-square w-full'>
             <Portrait />
           </div>
         </m.div>
       </m.div>
-      <div className='relative z-10 mt-6 w-full sm:mt-8'>
+      <div className='section-inner mt-12 sm:mt-16 lg:mt-20'>
         <Logos />
       </div>
     </m.section>

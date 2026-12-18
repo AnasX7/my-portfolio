@@ -17,11 +17,11 @@ export default function Introduction() {
     >
       <div className='section-inner'>
         <div>
-          <TextReveal as='h2' id='about-heading' className='section-title mb-6'>
+          <TextReveal as='h2' id='about-heading' className='section-title mb-8 sm:mb-12'>
             {t('header.about')}
           </TextReveal>
-          <div className='about-intro-grid grid items-start gap-10 lg:gap-14'>
-            <TextRevealGroup className='about-intro-copy space-y-7 text-base leading-loose sm:text-lg'>
+          <div className='about-intro-grid grid items-center gap-10 lg:gap-16'>
+            <TextRevealGroup className='about-intro-copy space-y-6 text-base leading-loose sm:space-y-8 sm:text-lg'>
               {(['first', 'second', 'third'] as const).map((key) => (
                 <TextReveal as='p' key={key} className='text-muted-foreground text-pretty'>
                   <strong className='text-foreground font-semibold'>

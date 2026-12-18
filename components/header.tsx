@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, Variants } from 'motion/react'
 import * as m from 'motion/react-m'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Menu01Icon, Cancel01Icon, ArrowUpRight01Icon } from '@hugeicons/core-free-icons'
+import { Menu01Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
 import { Link, usePathname, useRouter } from '@/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import PageMascot from './home/page-mascot'
@@ -179,8 +179,8 @@ export default function Header() {
         } ${isMobileMenuOpen ? 'pointer-events-none opacity-40' : ''}`}
         inert={isMobileMenuOpen}
       >
-        <div className='site-header-inner mx-auto max-w-[1080px]'>
-          <div className='flex h-14 items-center justify-between'>
+        <div className='site-header-inner mx-auto'>
+          <div className='flex h-18 items-center justify-between gap-4'>
             <div className='flex min-w-0 items-center gap-1'>
               <PageMascot />
               <button
@@ -226,7 +226,7 @@ export default function Header() {
                         scrollTo(item.href, { offset: -100, duration: 1.8 })
                       }
                     }}
-                    className='text-muted-foreground hover:text-foreground focus-visible:outline-ring relative inline-flex h-8 items-center rounded-full px-3 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4'
+                    className='text-muted-foreground hover:text-foreground focus-visible:outline-ring relative inline-flex h-11 items-center rounded-full px-3 text-base font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4'
                   >
                     {hoveredItem === item.nameKey && (
                       <m.div
@@ -248,7 +248,7 @@ export default function Header() {
               ))}
             </nav>
 
-            <div className='hidden items-center space-x-3 lg:flex'>
+            <div className='hidden items-center gap-3 lg:flex'>
               <m.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
                 <LanguageSwitcher />
               </m.div>
@@ -298,11 +298,8 @@ export default function Header() {
               animate='open'
               exit='exit'
             >
-              <div className='border-border flex items-center justify-between border-b border-dashed py-[clamp(0.5rem,2.5svh,1rem)] ps-6 pe-3'>
-                <h2
-                  id={mobileMenuTitleId}
-                  className='text-muted-foreground text-xs font-medium tracking-widest uppercase'
-                >
+              <div className='flex items-center justify-between py-[clamp(0.5rem,2.5svh,1rem)] ps-6 pe-3'>
+                <h2 id={mobileMenuTitleId} className='text-muted-foreground text-sm font-medium'>
                   {t('header.mobileMenu')}
                 </h2>
                 <Button
@@ -317,7 +314,7 @@ export default function Header() {
               </div>
               <div className='px-5 sm:px-6'>
                 <nav aria-labelledby={mobileMenuTitleId}>
-                  {DATA.navItems.map((item, index) => (
+                  {DATA.navItems.map((item) => (
                     <m.div key={item.nameKey} variants={mobileItemVariants}>
                       <Link
                         href={
@@ -325,23 +322,12 @@ export default function Header() {
                             ? `/${item.href}`
                             : item.href
                         }
-                        className='group border-border text-foreground hover:text-muted-foreground focus-visible:outline-ring flex min-h-[clamp(3rem,14svh,7rem)] items-center gap-4 border-b border-dashed py-[clamp(0.25rem,2svh,1rem)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4'
+                        className='text-foreground hover:text-muted-foreground focus-visible:outline-ring flex min-h-[clamp(3rem,14svh,7rem)] items-center gap-4 py-[clamp(0.25rem,2svh,1rem)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4'
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
-                        <span
-                          aria-hidden='true'
-                          className='text-muted-foreground self-start pt-2 font-mono text-[11px] tabular-nums'
-                        >
-                          0{index + 1}
-                        </span>
                         <span className='flex-1 text-[clamp(1.5rem,4svh,2.25rem)] font-medium tracking-tight'>
                           {t(item.nameKey)}
                         </span>
-                        <HugeiconsIcon
-                          icon={ArrowUpRight01Icon}
-                          aria-hidden='true'
-                          className='text-muted-foreground size-6 transition-transform duration-150 group-hover:-translate-y-0.5 rtl:-scale-x-100'
-                        />
                       </Link>
                     </m.div>
                   ))}

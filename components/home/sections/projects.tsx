@@ -49,7 +49,7 @@ export default function Projects({
             className={
               headerAction
                 ? 'mb-8 flex flex-wrap items-center justify-between gap-4'
-                : 'mb-8 text-center'
+                : 'mb-10 sm:mb-12'
             }
           >
             {titleKey && (
@@ -82,69 +82,67 @@ export default function Projects({
                     opacity: { duration: 0.45, ease: 'easeOut' },
                   }
             }
-            className='grid gap-5 focus-within:transform-none! focus-within:opacity-100! motion-reduce:transform-none! motion-reduce:opacity-100! sm:gap-6 md:grid-cols-2'
+            className='grid gap-x-8 gap-y-10 focus-within:transform-none! focus-within:opacity-100! motion-reduce:transform-none! motion-reduce:opacity-100! sm:gap-y-14 md:grid-cols-2'
           >
             {DATA.projects.cards
               .filter((project) => project.id !== excludeId)
               .slice(0, limit)
-              .map((project) => {
+              .map((project, index) => {
                 const href = `/projects/${project.id}`
                 const action = t('projects.viewDetails')
 
                 return (
                   <article
                     key={project.id}
-                    className='project-tile group relative isolate aspect-[4/3] overflow-hidden rounded-3xl bg-zinc-950 text-white sm:aspect-[2/1]'
+                    className={`project-tile group min-w-0 ${index === 0 && !excludeId ? 'md:col-span-2' : ''}`}
                   >
-                    <ProjectImageTransition
-                      name={`project-${project.id}-image-0`}
-                      enabled={imageTransition}
+                    <Link
+                      href={href}
+                      prefetch={true}
+                      aria-label={`${action}: ${t(project.titleKey)}`}
+                      className='project-tile-link focus-visible:outline-foreground block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-8'
                     >
-                      <div className='absolute inset-0 overflow-hidden rounded-[inherit]'>
-                        <Image
-                          src={project.images[0]}
-                          alt={t(project.imageAltKeys[0])}
-                          fill
-                          quality={90}
-                          sizes='(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw'
-                          className='object-cover object-top'
-                        />
-                      </div>
-                    </ProjectImageTransition>
-                    <div
-                      aria-hidden='true'
-                      className='pointer-events-none absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent'
-                    />
-                    <div className='project-tile-caption pointer-events-none absolute inset-x-0 bottom-0 z-10 p-6 sm:p-8'>
-                      <TextReveal
-                        as={CardHeading}
-                        className='text-2xl leading-tight font-semibold tracking-tight sm:text-3xl'
+                      <ProjectImageTransition
+                        name={`project-${project.id}-image-0`}
+                        enabled={imageTransition}
                       >
-                        {t(`projects.slugs.${project.id}`)}
-                      </TextReveal>
-                      <TextReveal
-                        as='p'
-                        delay={0.08}
-                        className='mt-2 text-sm leading-relaxed text-white/80 sm:text-base'
-                      >
-                        {t(`projects.summaries.${project.id}`)}
-                      </TextReveal>
-                    </div>
-                    {href && (
-                      <Link
-                        href={href}
-                        prefetch={true}
-                        aria-label={`${action}: ${t(project.titleKey)}`}
-                        className='project-tile-link absolute inset-0 z-20 flex items-start justify-end rounded-[inherit] p-4 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:p-6'
-                      >
-                        <span className='project-tile-action hidden min-h-11 items-center gap-3 rounded-full border border-white/20 bg-black/60 py-1.5 ps-1.5 pe-4 text-sm font-medium text-white backdrop-blur-md xl:inline-flex'>
-                          <span className='flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-black'>
-                            <HugeiconsIcon icon={Add01Icon} aria-hidden='true' className='size-5' />
-                          </span>
+                        <div className='bg-muted relative aspect-[2/1] overflow-hidden rounded-2xl'>
+                          <Image
+                            src={project.images[0]}
+                            alt={t(project.imageAltKeys[0])}
+                            fill
+                            quality={90}
+                            sizes={
+                              index === 0 && !excludeId
+                                ? '(min-width: 1200px) 1104px, calc(100vw - 48px)'
+                                : '(min-width: 1200px) 536px, (min-width: 768px) 50vw, calc(100vw - 48px)'
+                            }
+                            className='object-cover object-top'
+                          />
+                        </div>
+                      </ProjectImageTransition>
+                      <div className='flex flex-col items-start gap-4 pt-5 sm:flex-row sm:justify-between sm:gap-6 sm:pt-6'>
+                        <div className='min-w-0'>
+                          <TextReveal
+                            as={CardHeading}
+                            className='text-foreground text-2xl leading-tight font-semibold tracking-tight sm:text-3xl'
+                          >
+                            {t(`projects.slugs.${project.id}`)}
+                          </TextReveal>
+                          <TextReveal
+                            as='p'
+                            delay={0.08}
+                            className='text-muted-foreground mt-2 max-w-2xl text-base leading-relaxed'
+                          >
+                            {t(`projects.summaries.${project.id}`)}
+                          </TextReveal>
+                        </div>
+                        <span className='text-foreground inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-medium underline-offset-4 group-focus-within:underline group-hover:underline'>
                           {action}
+                          <HugeiconsIcon icon={Add01Icon} aria-hidden='true' className='size-4' />
                         </span>
-                      </Link>
-                    )}
+                      </div>
+                    </Link>
                   </article>
                 )
               })}

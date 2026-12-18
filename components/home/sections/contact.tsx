@@ -12,9 +12,9 @@ export default function Contact() {
 
   return (
     <section id='contact' className='content-section scroll-mt-20'>
-      <div className='section-inner space-y-4 sm:space-y-5'>
-        <div className='contact-panel flex flex-col gap-8 rounded-[2.5rem] p-6 sm:p-10 lg:flex-row lg:items-center lg:justify-between'>
-          <TextReveal as='h2' className='section-title max-w-lg whitespace-pre-line text-white!'>
+      <div className='section-inner space-y-10 sm:space-y-12'>
+        <div className='flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12'>
+          <TextReveal as='h2' className='section-title max-w-2xl whitespace-pre-line'>
             {t('contact.headline')}
           </TextReveal>
           <div className='flex flex-wrap gap-3'>
@@ -34,9 +34,9 @@ export default function Contact() {
             </a>
           </div>
         </div>
-        <div className='grid gap-4 sm:gap-5 md:grid-cols-2'>
+        <div className='grid gap-5 sm:gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]'>
           <DeferredContactForm />
-          <div className='contact-panel group/plane flex flex-col items-center justify-center gap-8 rounded-[2.5rem] p-6 py-12 text-center sm:p-10'>
+          <div className='group/plane bg-muted/45 flex flex-col items-center justify-center gap-8 rounded-[2.5rem] p-6 py-12 text-center sm:p-10'>
             <div
               aria-hidden='true'
               className='aspect-square w-full max-w-60 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/plane:translate-x-2.5 motion-safe:group-hover/plane:-translate-y-2 motion-reduce:transition-none lg:max-w-80 rtl:motion-safe:group-hover/plane:-translate-x-2.5'
@@ -47,7 +47,7 @@ export default function Contact() {
             </div>
             <TextReveal
               as='p'
-              className='max-w-sm text-base leading-relaxed text-white/65 sm:text-lg'
+              className='text-muted-foreground max-w-sm text-base leading-relaxed sm:text-lg'
             >
               {t('contact.Illustration.subtitle')}
             </TextReveal>
